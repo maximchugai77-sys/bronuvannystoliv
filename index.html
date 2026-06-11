@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RestBook - Бронювання столиків</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">🍽️ RestBook</div>
+    <nav>
+      <a href="#booking">Забронювати</a>
+      <a href="#map-section">Карта залу</a>
+      <a href="#my-reservations">Мої бронювання</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">🍽 Онлайн-бронювання</div>
+      <h1>Забронюй столик онлайн</h1>
+      <p>Обери зручний час, подивись карту залу та забронюй місце у кілька кліків.</p>
+      <div class="hero-stats">
+        <span><strong>17</strong> столиків</span>
+        <span><strong>2</strong> зони</span>
+        <span><strong>24/7</strong> онлайн</span>
+      </div>
+      <a href="#booking" class="btn-primary">Почати бронювання</a>
+    </section>
+
+    <!-- Booking form -->
+    <section id="booking" class="section">
+      <h2>Крок 1 — Заповни форму</h2>
+      <div class="form-box">
+        <div class="form-group">
+          <label for="name">Ваше ім'я</label>
+          <input type="text" id="name" placeholder="Іван Іваненко" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" placeholder="+380 XX XXX XX XX" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Дата</label>
+            <input type="date" id="date" />
+          </div>
+          <div class="form-group">
+            <label for="time">Час</label>
+            <select id="time">
+              <option value="">-- оберіть --</option>
+              <option>12:00</option>
+              <option>13:00</option>
+              <option>14:00</option>
+              <option>15:00</option>
+              <option>18:00</option>
+              <option>19:00</option>
+              <option>20:00</option>
+              <option>21:00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="guests">Гостей</label>
+            <input type="number" id="guests" min="1" max="10" value="2" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="goToMap()">Обрати столик →</button>
+      </div>
+    </section>
+
+    <!-- Hall map -->
+    <section id="map-section" class="section">
+      <h2>Крок 2 — Обери столик на карті</h2>
+      <p class="hint">Зелений — вільний, червоний — зайнятий, жовтий — ваш вибір</p>
+
+      <div class="hall-wrapper">
+
+        <!-- Legend -->
+        <div class="legend">
+          <span class="dot free"></span> Вільний
+          <span class="dot taken"></span> Зайнятий
+          <span class="dot selected"></span> Обраний
+        </div>
+
+        <!-- Hall SVG map -->
+        <div class="hall-container">
+          <svg id="hall-map" viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Hall background -->
+            <rect x="10" y="10" width="680" height="440" rx="8" fill="#faf9f6" stroke="#ccc" stroke-width="2"/>
+
+            <!-- Labels -->
+            <text x="340" y="38" text-anchor="middle" font-size="13" fill="#888">ВХІД</text>
+            <rect x="290" y="42" width="100" height="12" rx="4" fill="#bbb"/>
+
+            <text x="30" y="250" transform="rotate(-90,30,250)" text-anchor="middle" font-size="11" fill="#aaa">ВІКНА</text>
+            <text x="670" y="250" transform="rotate(90,670,250)" text-anchor="middle" font-size="11" fill="#aaa">ВІКНА</text>
+            <text x="340" y="445" text-anchor="middle" font-size="11" fill="#aaa">БАР</text>
+            <rect x="200" y="430" width="300" height="16" rx="4" fill="#e8dcc8"/>
+
+            <!-- Zone labels -->
+            <text x="130" y="105" text-anchor="middle" font-size="11" fill="#aaa" font-style="italic">Основний зал</text>
+            <text x="560" y="105" text-anchor="middle" font-size="11" fill="#aaa" font-style="italic">VIP зона</text>
+            <rect x="460" y="60" width="210" height="340" rx="6" fill="none" stroke="#e0c97f" stroke-width="1.5" stroke-dasharray="6,3"/>
+
+            <!-- Tables — using <g> with class and data -->
+            <!-- Row 1 -->
+            <g class="table-group" data-id="1" data-zone="main" onclick="selectTable(this)">
+              <rect x="55" y="80" width="60" height="50" rx="6" class="table-rect" data-status="free"/>
+              <text x="85" y="110" text-anchor="middle" font-size="11" class="table-label">№1</text>
+              <text x="85" y="124" text-anchor="middle" font-size="9" class="table-seats">4 місця</text>
+            </g>
+            <g class="table-group" data-id="2" data-zone="main" onclick="selectTable(this)">
+              <rect x="155" y="80" width="60" height="50" rx="6" class="table-rect" data-status="taken"/>
+              <text x="185" y="110" text-anchor="middle" font-size="11" class="table-label">№2</text>
+              <text x="185" y="124" text-anchor="middle" font-size="9" class="table-seats">4 місця</text>
+            </g>
+            <g class="table-group" data-id="3" data-zone="main" onclick="selectTable(this)">
+              <rect x="255" y="80" width="60" height="50" rx="6" class="table-rect" data-status="free"/>
+              <text x="285" y="110" text-anchor="middle" font-size="11" class="table-label">№3</text>
+              <text x="285" y="124" text-anchor="middle" font-size="9" class="table-seats">2 місця</text>
+            </g>
+            <g class="table-group" data-id="4" data-zone="main" onclick="selectTable(this)">
+              <rect x="355" y="80" width="60" height="50" rx="6" class="table-rect" data-status="free"/>
+              <text x="385" y="110" text-anchor="middle" font-size="11" class="table-label">№4</text>
+              <text x="385" y="124" text-anchor="middle" font-size="9" class="table-seats">2 місця</text>
+            </g>
+
+            <!-- Row 2 -->
+            <g class="table-group" data-id="5" data-zone="main" onclick="selectTable(this)">
+              <rect x="55" y="180" width="60" height="50" rx="6" class="table-rect" data-status="free"/>
+              <text x="85" y="210" text-anchor="middle" font-size="11" class="table-label">№5</text>
+              <text x="85" y="224" text-anchor="middle" font-size="9" class="table-seats">4 місця</text>
+            </g>
+            <g class="table-group" data-id="6" data-zone="main" onclick="selectTable(this)">
+              <rect x="155" y="180" width="60" height="50" rx="6" class="table-rect" data-status="taken"/>
+              <text x="185" y="210" text-anchor="middle" font-size="11" class="table-label">№6</text>
+              <text x="185" y="224" text-anchor="middle" font-size="9" class="table-seats">4 місця</text>
+            </g>
+            <g class="table-group" data-id="7" data-zone="main" onclick="selectTable(this)">
+              <rect x="255" y="180" width="60" height="50" rx="6" class="table-rect" data-status="free"/>
+              <text x="285" y="210" text-anchor="middle" font-size="11" class="table-label">№7</text>
+              <text x="285" y="224" text-anchor="middle" font-size="9" class="table-seats">6 місць</text>
+            </g>
+            <g class="table-group" data-id="8" data-zone="main" onclick="selectTable(this)">
+              <rect x="355" y="180" width="60" height="50" rx="6" class="table-rect" data-status="taken"/>
+              <text x="385" y="210" text-anchor="middle" font-size="11" class="table-label">№8</text>
+              <text x="385" y="224" text-anchor="middle" font-size="9" class="table-seats">2 місця</text>
+            </g>
+
+            <!-- Row 3 -->
+            <g class="table-group" data-id="9" data-zone="main" onclick="selectTable(this)">
+              <rect x="55" y="280" width="60" height="50" rx="6" class="table-rect" data-status="free"/>
+              <text x="85" y="310" text-anchor="middle" font-size="11" class="table-label">№9</text>
+              <text x="85" y="324" text-anchor="middle" font-size="9" class="table-seats">4 місця</text>
+            </g>
+            <g class="table-group" data-id="10" data-zone="main" onclick="selectTable(this)">
+              <rect x="155" y="280" width="60" height="50" rx="6" class="table-rect" data-status="free"/>
+              <text x="185" y="310" text-anchor="middle" font-size="11" class="table-label">№10</text>
+              <text x="185" y="324" text-anchor="middle" font-size="9" class="table-seats">4 місця</text>
+            </g>
+            <g class="table-group" data-id="11" data-zone="main" onclick="selectTable(this)">
+              <rect x="255" y="280" width="60" height="50" rx="6" class="table-rect" data-status="taken"/>
+              <text x="285" y="310" text-anchor="middle" font-size="11" class="table-label">№11</text>
+              <text x="285" y="324" text-anchor="middle" font-size="9" class="table-seats">2 місця</text>
+            </g>
+            <g class="table-group" data-id="12" data-zone="main" onclick="selectTable(this)">
+              <rect x="355" y="280" width="60" height="50" rx="6" class="table-rect" data-status="free"/>
+              <text x="385" y="310" text-anchor="middle" font-size="11" class="table-label">№12</text>
+              <text x="385" y="324" text-anchor="middle" font-size="9" class="table-seats">6 місць</text>
+            </g>
+
+            <!-- VIP zone tables -->
+            <g class="table-group" data-id="13" data-zone="vip" onclick="selectTable(this)">
+              <rect x="480" y="80" width="70" height="60" rx="8" class="table-rect" data-status="free"/>
+              <text x="515" y="115" text-anchor="middle" font-size="11" class="table-label">№13 VIP</text>
+              <text x="515" y="130" text-anchor="middle" font-size="9" class="table-seats">4 місця</text>
+            </g>
+            <g class="table-group" data-id="14" data-zone="vip" onclick="selectTable(this)">
+              <rect x="570" y="80" width="70" height="60" rx="8" class="table-rect" data-status="free"/>
+              <text x="605" y="115" text-anchor="middle" font-size="11" class="table-label">№14 VIP</text>
+              <text x="605" y="130" text-anchor="middle" font-size="9" class="table-seats">4 місця</text>
+            </g>
+            <g class="table-group" data-id="15" data-zone="vip" onclick="selectTable(this)">
+              <rect x="480" y="190" width="70" height="60" rx="8" class="table-rect" data-status="taken"/>
+              <text x="515" y="225" text-anchor="middle" font-size="11" class="table-label">№15 VIP</text>
+              <text x="515" y="240" text-anchor="middle" font-size="9" class="table-seats">6 місць</text>
+            </g>
+            <g class="table-group" data-id="16" data-zone="vip" onclick="selectTable(this)">
+              <rect x="570" y="190" width="70" height="60" rx="8" class="table-rect" data-status="free"/>
+              <text x="605" y="225" text-anchor="middle" font-size="11" class="table-label">№16 VIP</text>
+              <text x="605" y="240" text-anchor="middle" font-size="9" class="table-seats">2 місця</text>
+            </g>
+            <g class="table-group" data-id="17" data-zone="vip" onclick="selectTable(this)">
+              <rect x="480" y="300" width="160" height="60" rx="8" class="table-rect" data-status="free"/>
+              <text x="560" y="334" text-anchor="middle" font-size="11" class="table-label">№17 VIP (банкет)</text>
+              <text x="560" y="349" text-anchor="middle" font-size="9" class="table-seats">10 місць</text>
+            </g>
+
+          </svg>
+        </div>
+
+        <!-- Table info panel -->
+        <div id="table-info" class="table-info hidden">
+          <h3>Обраний столик</h3>
+          <p id="info-num">—</p>
+          <p id="info-zone">—</p>
+          <p id="info-seats">—</p>
+          <button class="btn-primary" onclick="confirmBooking()">✓ Підтвердити бронювання</button>
+          <button class="btn-cancel" onclick="clearSelection()">Скасувати вибір</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- My reservations -->
+    <section id="my-reservations" class="section">
+      <h2>Мої бронювання</h2>
+      <div id="reservations-list">
+        <p class="empty-msg">У вас ще немає бронювань.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>RestBook © 2024 — курсова робота з веб-технологій | Група ІП-24</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
